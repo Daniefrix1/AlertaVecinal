@@ -9,8 +9,8 @@ plugins {
 
 val local = Properties()
 rootProject.file("local.properties").takeIf { it.isFile }?.inputStream()?.use(local::load)
-fun config(name: String): String = (providers.environmentVariable(name).orNull
-    ?: local.getProperty(name, "")).also { require(it.none { c -> c in "\\\"\n\r" }) }
+fun config(name: String, fallback: String = ""): String = (providers.environmentVariable(name).orNull
+    ?: local.getProperty(name, fallback)).also { require(it.none { c -> c in "\\\"\n\r" }) }
 
 android {
     namespace = "mx.alertavecinal"
@@ -22,7 +22,8 @@ android {
         versionCode = 1
         versionName = "1.0"
         listOf("SUPABASE_URL", "SUPABASE_KEY", "MAP_STYLE_URL").forEach {
-            buildConfigField("String", it, "\"${config(it)}\"")
+            val fallback = if (it == "MAP_STYLE_URL") "https://tiles.openfreemap.org/styles/liberty" else ""
+            buildConfigField("String", it, "\"${config(it, fallback)}\"")
         }
     }
     buildFeatures { compose = true; buildConfig = true }

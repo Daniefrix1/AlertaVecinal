@@ -111,7 +111,7 @@ fun IncidentMap(
         } else {
             TextButton({
                 val bounds = map?.projection?.visibleRegion?.latLngBounds ?: return@TextButton
-                if (bounds.latitudeSpan > 1.0 || bounds.longitudeSpan > 1.0) {
+                if (bounds.latitudeSpan > 0.18 || bounds.longitudeSpan > 0.18) {
                     notify("Acerca el mapa para descargar una zona más pequeña.")
                     return@TextButton
                 }
@@ -122,32 +122,39 @@ fun IncidentMap(
 }
 
 private fun saveArea(view: MapView, bounds: LatLngBounds, notify: (String) -> Unit) {
+    if (!MapDownloads.start()) {
+        notify("Ya hay una zona en descarga.")
+        return
+    }
     val definition = OfflineTilePyramidRegionDefinition(BuildConfig.MAP_STYLE_URL, bounds,
-        10.0, 15.0, view.resources.displayMetrics.density)
+        10.0, 14.0, view.resources.displayMetrics.density)
     OfflineManager.getInstance(view.context).createOfflineRegion(definition, byteArrayOf(),
         object : OfflineManager.CreateOfflineRegionCallback {
             override fun onCreate(region: OfflineRegion) {
                 region.setObserver(object : OfflineRegion.OfflineRegionObserver {
                     override fun onStatusChanged(status: OfflineRegionStatus) {
                         if (status.isComplete) {
-                            region.setObserver(null)
+                            region.setObserver(null); MapDownloads.finish()
                             notify("Zona guardada para uso sin conexión.")
                         }
                     }
                     override fun onError(error: OfflineRegionError) {
                         region.setDownloadState(OfflineRegion.STATE_INACTIVE)
-                        region.setObserver(null)
+                        region.setObserver(null); MapDownloads.finish()
                         notify("No se pudo descargar la zona.")
                     }
                     override fun mapboxTileCountLimitExceeded(limit: Long) {
                         region.setDownloadState(OfflineRegion.STATE_INACTIVE)
-                        region.setObserver(null)
+                        region.setObserver(null); MapDownloads.finish()
                         notify("Se alcanzó el límite de teselas.")
                     }
                 })
                 region.setDownloadState(OfflineRegion.STATE_ACTIVE)
                 notify("Descargando la zona visible.")
             }
-            override fun onError(error: String) { notify("No se pudo guardar la zona.") }
+            override fun onError(error: String) {
+                MapDownloads.finish()
+                notify("No se pudo guardar la zona.")
+            }
         })
 }

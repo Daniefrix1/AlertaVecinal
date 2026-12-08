@@ -16,6 +16,11 @@
 10. ADB devolvió `Success` al instalar el APK de diagnóstico. El arranque en frío devolvió `Status: ok` y mostró la actividad `mx.alertavecinal/.MainActivity`. La [captura del teléfono físico](evidencia/inicio-dispositivo.png) muestra el formulario de acceso. La captura acredita instalación y arranque.
 11. Creé el [repositorio privado Daniefrix1/AlertaVecinal](https://github.com/Daniefrix1/AlertaVecinal) bajo la cuenta autenticada.
 
+12. Publiqué main en GitHub y cotejé el SHA local y remoto de la primera publicación, 87d207ad66573e78744fa65756997f0b400c65f6.
+13. Ejecuté la migración en SQL Editor del proyecto AlertaVecinal. Supabase devolvió `Success. No rows returned`. Configuré la URL y la clave publicable en local.properties, ignorado por Git.
+14. Verifiqué la API del proyecto con la clave publicable. La consulta por proximidad respondió HTTP 200 y el intento de inserción anónima respondió HTTP 401. Estas comprobaciones cubren la consulta geográfica y el rechazo de escritura anónima.
+15. Seleccioné OpenFreeMap Liberty como mapa base. La descarga de una zona pequeña se inicia manualmente y usa un identificador de aplicación, concurrencia máxima de cuatro solicitudes y límites conservadores de bytes y recursos.
+
 ## Referencias técnicas
 
 - [Protocolo de Supabase Realtime](https://supabase.com/docs/guides/realtime/protocol)

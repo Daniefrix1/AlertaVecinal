@@ -8,12 +8,12 @@ Aplicación Android para reportar, confirmar y seguir incidencias urbanas geoloc
 2. En un proyecto de Supabase dedicado, ejecuta la [migración inicial](supabase/migrations/20261208000000_incidents.sql) una vez con SQL Editor o con el flujo de migraciones de la CLI. La migración crea las tablas, el índice PostGIS, la función de proximidad, las políticas RLS, el bucket privado y la publicación Realtime.
 3. Habilita el proveedor de correo en Supabase Auth. Si la confirmación de correo está activa, confirma cada cuenta de prueba antes de iniciar sesión.
 4. En el archivo local `local.properties`, junto a `sdk.dir`, define las propiedades que aparecen a continuación. También se pueden pasar como variables de entorno. Usa únicamente la clave publicable del proyecto.
-5. Para el mapa base, usa una URL HTTPS de estilo MapLibre cuyo proveedor permita explícitamente descargar teselas sin conexión. Si no configuras una URL, la aplicación dibuja los marcadores en un fondo neutro, pero el mapa base y la descarga de teselas quedan pendientes.
+5. El mapa base usa el estilo Liberty de OpenFreeMap por defecto. Puedes definir MAP_STYLE_URL para usar otro proveedor que permita descargas sin conexión. Las descargas se inician manualmente para una zona visible reducida y tienen límites de solicitudes, tamaño y concurrencia. [Política de OpenFreeMap](https://openfreemap.org/tos/).
 
 ```properties
 SUPABASE_URL=https://TU_PROYECTO.supabase.co
 SUPABASE_KEY=sb_publishable_...
-MAP_STYLE_URL=https://TU_PROVEEDOR/estilo.json
+MAP_STYLE_URL=https://tiles.openfreemap.org/styles/liberty
 ```
 
 La clave publicable es visible en el APK y está sujeta a las políticas RLS. Conserva las claves secretas y las contraseñas de las cuentas fuera de archivos de configuración, commits, capturas y APK. Los tokens de sesión se cifran con Android Keystore y quedan fuera de las copias de seguridad del sistema.
