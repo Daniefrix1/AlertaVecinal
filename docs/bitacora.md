@@ -38,3 +38,7 @@ La prueba autenticada con una fotografía real, el segundo dispositivo, la actua
 
 - [Protocolo de Supabase Realtime](https://supabase.com/docs/guides/realtime/protocol)
 - [API de regiones offline de MapLibre](https://maplibre.org/maplibre-native/android/api/-map-libre%20-native%20-android/org.maplibre.android.offline/index.html)
+
+## Comprobación posterior en el teléfono físico
+
+El usuario confirmó que inició sesión y vio el reporte de prueba en el mapa de su teléfono. La comprobación fue comunicada en el chat y no incluye una captura independiente. CMD detectó el teléfono y el emulador con estado device. Codex no pudo conectarse al servicio ADB en esta sesión, por lo que siguen pendientes la observación del reporte en el segundo dispositivo y la prueba en modo avión.
