@@ -115,7 +115,7 @@ class Cloud @Inject constructor(
     override suspend fun register(email: String, password: String): Boolean = lock.withLock {
         val response = JSONObject(call("/auth/v1/signup", "POST",
             body = json("email" to email, "password" to password).body()).decodeToString())
-        val signedIn = response.optString("access_token").isNotBlank()
+        val signedIn = !response.isNull("access_token") && response.optString("access_token").isNotBlank()
         if (signedIn) setSession(response)
         signedIn
     }
@@ -197,12 +197,12 @@ class Cloud @Inject constructor(
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    fun changes(): Flow<Unit> = flow {
+    fun changes(): Flow<Unit> = channelFlow {
         while (currentCoroutineContext().isActive) {
             try {
                 val active = session()
                 val ttl = (active.expires - System.currentTimeMillis() / 1000 - 55).coerceAtLeast(5)
-                withTimeoutOrNull(ttl * 1000) { subscribe(active).collect { emit(Unit) } }
+                withTimeoutOrNull(ttl * 1000) { subscribe(active).collect { send(Unit) } }
             } catch (_: java.io.IOException) {
                 // Keep Room available and reconnect after a transient failure.
             }
