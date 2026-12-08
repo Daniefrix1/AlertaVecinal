@@ -23,6 +23,12 @@
 
 16. Recompilé el APK con la configuración de Supabase y el mapa base. Gradle devolvió BUILD SUCCESSFUL con las cinco pruebas aprobadas. Reinstalé el APK en el teléfono físico y ADB confirmó un arranque en frío con Status: ok. Actualicé la captura con esta ejecución.
 
+17. Inicié el emulador Pixel 9, instalé el mismo APK y ADB devolvió `Success` en la instalación y `Status: ok` al iniciar la actividad.
+
+## Demostración integral pendiente
+
+La prueba autenticada con una fotografía real, el segundo dispositivo, la actualización Realtime y el modo avión requiere cuentas de prueba autorizadas. Las pruebas ejecutadas verifican el arranque en ambos dispositivos y los resultados unitarios y de API indicados arriba.
+
 ## Referencias técnicas
 
 - [Protocolo de Supabase Realtime](https://supabase.com/docs/guides/realtime/protocol)
