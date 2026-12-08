@@ -12,7 +12,7 @@
 7. La primera compilación generó el APK. Cuatro pruebas pasaron y la del ViewModel falló durante el cierre del entorno de corrutinas, porque quedaban cancelaciones encoladas al restaurar Dispatchers.Main. El commit b5cd915 drena el planificador de pruebas antes de restaurar el dispatcher.
 8. El inventario de Brave identificó GitHub y Supabase, pero la inspección de sus ventanas agotó los tiempos de espera. Tras abrir el proyecto nuevo en Brave, pude identificar AlertaVecinal en Supabase.
 
-9. La compilación final local de diagnóstico ejecutó `:app:assembleDebug :app:testDebugUnitTest` con `BUILD SUCCESSFUL`. Pasaron 4 pruebas de dominio y 1 del ViewModel, con 0 fallos, errores u omisiones.
+9. La compilación local de diagnóstico ejecutó `:app:assembleDebug :app:testDebugUnitTest` con `BUILD SUCCESSFUL`. Pasaron 4 pruebas de dominio y 1 del ViewModel, con 0 fallos, errores u omisiones.
 10. ADB devolvió `Success` al instalar el APK de diagnóstico. El arranque en frío devolvió `Status: ok` y mostró la actividad `mx.alertavecinal/.MainActivity`. La [captura del teléfono físico](evidencia/inicio-dispositivo.png) muestra el formulario de acceso. La captura acredita instalación y arranque.
 11. Creé el [repositorio privado Daniefrix1/AlertaVecinal](https://github.com/Daniefrix1/AlertaVecinal) bajo la cuenta autenticada.
 
@@ -20,6 +20,8 @@
 13. Ejecuté la migración en SQL Editor del proyecto AlertaVecinal. Supabase devolvió `Success. No rows returned`. Configuré la URL y la clave publicable en local.properties, ignorado por Git.
 14. Verifiqué la API del proyecto con la clave publicable. La consulta por proximidad respondió HTTP 200 y el intento de inserción anónima respondió HTTP 401. Estas comprobaciones cubren la consulta geográfica y el rechazo de escritura anónima.
 15. Seleccioné OpenFreeMap Liberty como mapa base. La descarga de una zona pequeña se inicia manualmente y usa un identificador de aplicación, concurrencia máxima de cuatro solicitudes y límites conservadores de bytes y recursos.
+
+16. Recompilé el APK con la configuración de Supabase y el mapa base. Gradle devolvió BUILD SUCCESSFUL con las cinco pruebas aprobadas. Reinstalé el APK en el teléfono físico y ADB confirmó un arranque en frío con Status: ok. Actualicé la captura con esta ejecución.
 
 ## Referencias técnicas
 
