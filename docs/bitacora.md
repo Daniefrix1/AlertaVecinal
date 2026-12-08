@@ -1,0 +1,22 @@
+# Bitácora de AlertaVecinal
+
+## 8 de diciembre de 2026
+
+1. Recuperé el PDF adjunto del chat anterior y extraje el texto de sus tres páginas. La rúbrica suma 100 % en cinco dimensiones, 25 % arquitectura, 25 % persistencia, 20 % presentación y sensores, 15 % inyección y 15 % seguridad y pruebas.
+2. Comprobé el acceso a la carpeta de trabajo, CMD, Git, Android Studio instalado, el SDK Android en `C:\Android\Sdk` y la instalación local de Gradle 9.5. El inventario de ventanas mostró Android Studio y dos ventanas de Brave, una de GitHub y otra de Supabase.
+3. El primer intento de ADB falló al iniciar el servicio. La segunda ejecución logró listar un dispositivo con estado `device`. Omití su número de serie.
+4. Inicialicé Git en la carpeta de AlertaVecinal. El commit `9c7c54f` incorpora la configuración Android y los contratos de dominio. El commit `9b64599` añade Room, DataStore, la sesión cifrada y la integración con Supabase.
+5. Gradle ejecutó `:app:dependencies --configuration debugRuntimeClasspath` con `BUILD SUCCESSFUL`. El reporte resolvió, entre otras dependencias, Compose, OkHttp y MapLibre.
+6. Añadí la UI Compose, cámara, galería, GPS, marcadores, descarga de zona, reintentos y cinco pruebas unitarias. El commit 93d0d47 incorpora estos cambios.
+
+7. La primera compilación generó el APK. Cuatro pruebas pasaron y la del ViewModel falló durante el cierre del entorno de corrutinas, porque quedaban cancelaciones encoladas al restaurar Dispatchers.Main. El commit b5cd915 drena el planificador de pruebas antes de restaurar el dispatcher.
+8. El inventario de Brave identificó GitHub y Supabase, pero la inspección de sus ventanas agotó los tiempos de espera. Tras abrir el proyecto nuevo en Brave, pude identificar AlertaVecinal en Supabase.
+
+9. La compilación final local de diagnóstico ejecutó `:app:assembleDebug :app:testDebugUnitTest` con `BUILD SUCCESSFUL`. Pasaron 4 pruebas de dominio y 1 del ViewModel, con 0 fallos, errores u omisiones.
+10. ADB devolvió `Success` al instalar el APK de diagnóstico. El arranque en frío devolvió `Status: ok` y mostró la actividad `mx.alertavecinal/.MainActivity`. La [captura del teléfono físico](evidencia/inicio-dispositivo.png) muestra el formulario de acceso. La captura acredita instalación y arranque.
+11. Creé el [repositorio privado Daniefrix1/AlertaVecinal](https://github.com/Daniefrix1/AlertaVecinal) bajo la cuenta autenticada.
+
+## Referencias técnicas
+
+- [Protocolo de Supabase Realtime](https://supabase.com/docs/guides/realtime/protocol)
+- [API de regiones offline de MapLibre](https://maplibre.org/maplibre-native/android/api/-map-libre%20-native%20-android/org.maplibre.android.offline/index.html)
