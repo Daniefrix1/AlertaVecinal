@@ -25,9 +25,14 @@
 
 17. Inicié el emulador Pixel 9, instalé el mismo APK y ADB devolvió `Success` en la instalación y `Status: ok` al iniciar la actividad.
 
+18. Creé dos cuentas de demostración confirmadas desde Authentication, sin enviar correo. La API autenticó las dos cuentas.
+19. Subí un JPEG sintético con la cuenta autora y publiqué una incidencia de prueba marcada como demostración en las coordenadas de un sitio público. La segunda cuenta recibió el evento INSERT de Realtime. Probé la inserción repetida y encontré una sola copia en la consulta de proximidad. La segunda cuenta descargó la foto con HTTP 200, su primer voto devolvió true y el segundo false. Una cuenta ajena no pudo cambiar el estado. La cuenta autora lo cambió a En revisión.
+
+20. Al intentar abrir la sesión en el emulador, el sistema mostró inicialmente un aviso de Android System UI. Tras descartarlo se pudo utilizar el formulario, pero la app mostró un error de conexión o configuración al autenticar. La verificación de la configuración del APK coincidió con el proyecto, y el emulador resolvió y alcanzó el host de Supabase. La comprobación adicional del reloj y del registro de certificados quedó sin autorización. En el teléfono, la interfaz de AlertaVecinal dejó de estar disponible para automatización después de la prueba de arranque.
+
 ## Demostración integral pendiente
 
-La prueba autenticada con una fotografía real, el segundo dispositivo, la actualización Realtime y el modo avión requiere cuentas de prueba autorizadas. Las pruebas ejecutadas verifican el arranque en ambos dispositivos y los resultados unitarios y de API indicados arriba.
+La prueba autenticada con una fotografía real, el segundo dispositivo, la actualización Realtime y el modo avión requiere completar los pasos desde las pantallas Android. Las verificaciones de Auth, Storage y Realtime del paso anterior se ejecutaron mediante clientes de API independientes. Las pruebas ejecutadas verifican el arranque en ambos dispositivos y los resultados unitarios y de API indicados arriba.
 
 ## Referencias técnicas
 
