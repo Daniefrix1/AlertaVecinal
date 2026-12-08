@@ -91,6 +91,7 @@ class IncidentViewModelTest {
             assertEquals(settings, community.preferences)
         } finally {
             store.clear()
+            runCurrent()
             Dispatchers.resetMain()
         }
     }
