@@ -14,7 +14,7 @@ fun config(name: String): String = (providers.environmentVariable(name).orNull
 
 android {
     namespace = "mx.alertavecinal"
-    compileSdk = 35
+    compileSdk { version = release(36) { minorApiLevel = 1 } }
     defaultConfig {
         applicationId = "mx.alertavecinal"
         minSdk = 26
@@ -35,6 +35,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4")
     implementation("androidx.core:core-ktx:1.16.0")
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
     implementation("androidx.room:room-runtime:2.8.4")
     ksp("androidx.room:room-compiler:2.8.4")
     implementation("androidx.datastore:datastore-preferences:1.2.1")
