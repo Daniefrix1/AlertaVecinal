@@ -42,3 +42,11 @@ La prueba autenticada con una fotografía real, el segundo dispositivo, la actua
 ## Comprobación posterior en el teléfono físico
 
 El usuario confirmó que inició sesión y vio el reporte de prueba en el mapa de su teléfono. La comprobación fue comunicada en el chat y no incluye una captura independiente. CMD detectó el teléfono y el emulador con estado device. Codex no pudo conectarse al servicio ADB en esta sesión, por lo que siguen pendientes la observación del reporte en el segundo dispositivo y la prueba en modo avión.
+
+## Cierre de la demostración en dispositivos
+
+1. Se confirmó la cuenta de prueba en Supabase y se inició sesión en el Pixel 9. Antes de publicar, el mapa del emulador mostraba un reporte.
+2. Desde el teléfono se completó el formulario y se tomó una fotografía real de un libro. Se publicó un reporte nuevo titulado Demostracion Foto y Realtime.
+3. La primera comprobación positiva en el Pixel 9 fue 6,5 segundos después de pulsar Guardar reporte. El mapa pasó de uno a dos reportes sin pulsar Actualizar. En el detalle se vio la misma fotografía.
+4. En el teléfono se activó el modo avión, se apagó el Wi-Fi y se reabrió la app. El nuevo reporte y los ajustes permanecieron visibles. Se restauró la conexión al terminar.
+5. Las capturas de la secuencia quedaron integradas como figuras 21 a 35 del documento Word de entrega.
