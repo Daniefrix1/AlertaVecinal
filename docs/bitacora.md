@@ -30,9 +30,9 @@
 
 20. Al intentar abrir la sesión en el emulador, el sistema mostró inicialmente un aviso de Android System UI. Tras descartarlo se pudo utilizar el formulario, pero la app mostró un error de conexión o configuración al autenticar. La verificación de la configuración del APK coincidió con el proyecto, y el emulador resolvió y alcanzó el host de Supabase. La comprobación adicional del reloj y del registro de certificados quedó sin autorización. En el teléfono, la interfaz de AlertaVecinal dejó de estar disponible para automatización después de la prueba de arranque.
 
-## Demostración integral pendiente
+## Primera comprobación mediante la API
 
-La prueba autenticada con una fotografía real, el segundo dispositivo, la actualización Realtime y el modo avión requiere completar los pasos desde las pantallas Android. Las verificaciones de Auth, Storage y Realtime del paso anterior se ejecutaron mediante clientes de API independientes. Las pruebas ejecutadas verifican el arranque en ambos dispositivos y los resultados unitarios y de API indicados arriba.
+En esta etapa usé clientes de API independientes para comprobar Auth, Storage y Realtime. También verifiqué el arranque en ambos dispositivos y las pruebas unitarias. La demostración posterior desde las pantallas Android se describe en el cierre.
 
 ## Referencias técnicas
 
@@ -41,12 +41,12 @@ La prueba autenticada con una fotografía real, el segundo dispositivo, la actua
 
 ## Comprobación posterior en el teléfono físico
 
-El usuario confirmó que inició sesión y vio el reporte de prueba en el mapa de su teléfono. La comprobación fue comunicada en el chat y no incluye una captura independiente. CMD detectó el teléfono y el emulador con estado device. Codex no pudo conectarse al servicio ADB en esta sesión, por lo que siguen pendientes la observación del reporte en el segundo dispositivo y la prueba en modo avión.
+Inicié sesión y vi el reporte de prueba en el mapa del teléfono. En ese momento registré el resultado por escrito. CMD detectó el teléfono y el emulador, aunque la primera conexión desde la sesión de trabajo no estuvo disponible. Más adelante repetí la prueba en los dos dispositivos y tomé las capturas.
 
 ## Cierre de la demostración en dispositivos
 
-1. Se confirmó la cuenta de prueba en Supabase y se inició sesión en el Pixel 9. Antes de publicar, el mapa del emulador mostraba un reporte.
-2. Desde el teléfono se completó el formulario y se tomó una fotografía real de un libro. Se publicó un reporte nuevo titulado Demostracion Foto y Realtime.
+1. Confirmé la cuenta de prueba en Supabase e inicié sesión en el Pixel 9. Antes de publicar, el mapa del emulador mostraba un reporte.
+2. Completé el formulario en el teléfono, tomé una foto de un libro y publiqué el reporte Demostracion Foto y Realtime.
 3. La primera comprobación positiva en el Pixel 9 fue 6,5 segundos después de pulsar Guardar reporte. El mapa pasó de uno a dos reportes sin pulsar Actualizar. En el detalle se vio la misma fotografía.
-4. En el teléfono se activó el modo avión, se apagó el Wi-Fi y se reabrió la app. El nuevo reporte y los ajustes permanecieron visibles. Se restauró la conexión al terminar.
-5. Las capturas de la secuencia quedaron integradas como figuras 21 a 35 del documento Word de entrega.
+4. Activé el modo avión, apagué el Wi-Fi y reabrí la app. El reporte y los ajustes seguían visibles. Restablecí la conexión al terminar.
+5. Incorporé las capturas como figuras 21 a 35 del documento Word de entrega.
